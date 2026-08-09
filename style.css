@@ -1,0 +1,731 @@
+/* ==========================================================================
+   PLANTILLA DE PARTITURA Y TABLATURA - ESTILOS
+   ========================================================================== */
+
+:root {
+    --bg-dark: #0f172a;
+    --bg-card: #1e293b;
+    --bg-card-hover: #334155;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-light: rgba(59, 130, 246, 0.15);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --success: #10b981;
+    --shadow-paper: 0 20px 40px -15px rgba(0, 0, 0, 0.4), 0 0 1px 1px rgba(0, 0, 0, 0.05);
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-music: 'Arial', sans-serif;
+    
+    /* Dimensiones estándar de papel */
+    --paper-width: 215.9mm;   /* 8.5 pulgadas */
+    --paper-height-letter: 279.4mm; /* 11 pulgadas (Carta) */
+    --paper-height-legal: 340mm;   /* ~13.4 pulgadas (Oficio) */
+    --current-paper-height: var(--paper-height-letter);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-ui);
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   BARRA DE NAVEGACIÓN Y CONTROLES SUPERIOR
+   ========================================================================== */
+.app-header {
+    background: rgba(30, 41, 59, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 10px 20px;
+}
+
+.header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.logo-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #fff;
+}
+
+.logo-subtitle {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Grupo de Controles */
+.controls-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.control-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-dark);
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 0.85rem;
+}
+
+.control-item label {
+    color: var(--text-muted);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.control-select {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    padding-right: 4px;
+}
+
+.control-select option {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+
+/* Botones de acción */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+}
+
+.btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-card-hover);
+    border-color: #475569;
+}
+
+/* Grupo de botones de Descarga (PDF, PNG, JPG) */
+.download-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.6);
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.btn-download {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+    color: #fff;
+}
+
+.btn-pdf {
+    background: #ef4444;
+}
+.btn-pdf:hover {
+    background: #dc2626;
+}
+
+.btn-png {
+    background: #10b981;
+}
+.btn-png:hover {
+    background: #059669;
+}
+
+.btn-jpg {
+    background: #f59e0b;
+}
+.btn-jpg:hover {
+    background: #d97706;
+}
+
+.btn-print {
+    background: #6366f1;
+}
+.btn-print:hover {
+    background: #4f46e5;
+}
+
+/* ==========================================================================
+   PANEL LATERAL / BARRA DE AJUSTES RÁPIDOS
+   ========================================================================== */
+.app-container {
+    display: flex;
+    flex: 1;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 20px;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.sidebar {
+    width: 310px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.form-input {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-input:focus {
+    border-color: var(--accent);
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-group input {
+    cursor: pointer;
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+}
+
+.counter-control {
+    display: flex;
+    align-items: center;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.counter-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    padding: 8px 14px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.counter-btn:hover {
+    background: var(--bg-card-hover);
+}
+
+.counter-val {
+    flex: 1;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   ÁREA DE VISUALIZACIÓN DE LA HOJA
+   ========================================================================== */
+.preview-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 40px;
+}
+
+.preview-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: var(--paper-width);
+    margin-bottom: 12px;
+    padding: 0 4px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.paper-dimensions-tag {
+    background: var(--bg-card);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    font-size: 0.75rem;
+    font-family: monospace;
+}
+
+/* ==========================================================================
+   HOJA DE PAPEL FÍSICA (PÁGINA IMPRESA)
+   ========================================================================== */
+.paper-wrapper {
+    background-color: #525659;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);
+    max-width: 100%;
+    overflow-x: auto;
+    display: flex;
+    justify-content: center;
+}
+
+.music-sheet {
+    background-color: #ffffff;
+    color: #000000;
+    width: var(--paper-width);
+    min-height: var(--current-paper-height);
+    box-shadow: var(--shadow-paper);
+    padding: 35px 45px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: min-height 0.3s ease;
+    font-family: var(--font-music);
+}
+
+/* Modos de tamaño de hoja */
+.music-sheet[data-size="carta"] {
+    --current-paper-height: var(--paper-height-letter);
+}
+
+.music-sheet[data-size="oficio"] {
+    --current-paper-height: var(--paper-height-legal);
+}
+
+/* Encabezado de la hoja */
+.sheet-header {
+    text-align: center;
+    margin-bottom: 35px;
+    position: relative;
+}
+
+.sheet-title-wrapper {
+    display: inline-block;
+    width: 70%;
+    min-width: 250px;
+    border-bottom: 2px dashed #888;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+}
+
+.sheet-title {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    outline: none;
+    color: #111;
+    min-height: 28px;
+    line-height: 1.3;
+}
+
+.sheet-title:empty::before {
+    content: "Título de la Obra";
+    color: #aaa;
+    font-weight: normal;
+}
+
+.sheet-subtitle {
+    font-size: 12px;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    outline: none;
+    min-height: 16px;
+}
+
+.sheet-subtitle:empty::before {
+    content: "Compositor / Arreglista";
+    color: #bbb;
+}
+
+/* Sistemas de Música */
+.systems-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    flex: 1;
+}
+
+.sistema {
+    position: relative;
+    page-break-inside: avoid;
+}
+
+/* Pentagrama (Partitura) */
+.pentagrama {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.numero-compas {
+    font-size: 15px;
+    font-weight: bold;
+    position: absolute;
+    left: -26px;
+    top: -18px;
+    font-style: italic;
+    color: #111;
+    user-select: none;
+}
+
+/* Tablatura */
+.tablatura {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.tab-label {
+    font-family: 'Arial Black', Gadget, sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 0.9;
+    position: absolute;
+    left: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    background: #ffffff;
+    padding: 0 4px;
+    z-index: 10;
+    color: #000;
+    user-select: none;
+}
+
+/* Contenedor de compases */
+.compases-container {
+    display: flex;
+    width: 100%;
+    border-left: 2px solid #000;
+    border-right: 2px solid #000;
+    position: relative;
+}
+
+.compas {
+    flex: 1;
+    height: 100%;
+    border-right: 1px solid #000;
+    position: relative;
+}
+
+.compas:last-child {
+    border-right: none;
+}
+
+/* Líneas con SVG de alta nitidez */
+.lineas-5 {
+    height: 40px; /* 5 líneas con separación de 10px */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><line x1='0' y1='0' x2='100' y2='0' stroke='black' stroke-width='1.5'/><line x1='0' y1='10' x2='100' y2='10' stroke='black' stroke-width='1'/><line x1='0' y1='20' x2='100' y2='20' stroke='black' stroke-width='1'/><line x1='0' y1='30' x2='100' y2='30' stroke='black' stroke-width='1'/><line x1='0' y1='40' x2='100' y2='40' stroke='black' stroke-width='1.5'/></svg>");
+    background-size: 100% 40px;
+    background-repeat: repeat-x;
+}
+
+.lineas-6 {
+    height: 50px; /* 6 líneas con separación de 10px */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='50'><line x1='0' y1='0' x2='100' y2='0' stroke='%23333333' stroke-width='1.2'/><line x1='0' y1='10' x2='100' y2='10' stroke='%23444444' stroke-width='1'/><line x1='0' y1='20' x2='100' y2='20' stroke='%23444444' stroke-width='1'/><line x1='0' y1='30' x2='100' y2='30' stroke='%23444444' stroke-width='1'/><line x1='0' y1='40' x2='100' y2='40' stroke='%23444444' stroke-width='1'/><line x1='0' y1='50' x2='100' y2='50' stroke='%23333333' stroke-width='1.2'/></svg>");
+    background-size: 100% 50px;
+    background-repeat: repeat-x;
+}
+
+/* Pie de página de la hoja */
+.sheet-footer {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #777;
+    border-top: 1px solid #ddd;
+    padding-top: 6px;
+}
+
+/* ==========================================================================
+   TOAST / NOTIFICACIONES DE DESCARGA
+   ========================================================================== */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    z-index: 1000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   REGLAS DE IMPRESIÓN NATIVA (@media print)
+   ========================================================================== */
+@page {
+    size: letter portrait;
+    margin: 0;
+}
+
+@media print {
+    html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .app-header,
+    .sidebar,
+    .preview-toolbar,
+    .toast,
+    .no-print {
+        display: none !important;
+    }
+
+    .app-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+        display: block !important;
+    }
+
+    .preview-area {
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    .paper-wrapper {
+        background: transparent !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+    }
+
+    .music-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 30px 40px !important;
+        width: 100% !important;
+        min-height: 100vh !important;
+    }
+}
+
+/* ==========================================================================
+   RESPONSIVIDAD (MOBILE & TABLETS)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .app-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .sidebar {
+        width: 100%;
+    }
+    
+    .preview-area {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .logo-area {
+        justify-content: space-between;
+    }
+
+    .controls-group {
+        justify-content: space-between;
+    }
+
+    .download-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .btn-download {
+        flex: 1;
+        justify-content: center;
+        padding: 8px 6px;
+        font-size: 0.75rem;
+    }
+
+    .paper-wrapper {
+        padding: 10px;
+        border-radius: 6px;
+    }
+
+    .music-sheet {
+        padding: 20px 15px;
+        transform-origin: top left;
+    }
+
+    .sheet-title {
+        font-size: 16px;
+    }
+
+    .tab-label {
+        font-size: 18px;
+        left: 4px;
+    }
+
+    .numero-compas {
+        font-size: 12px;
+        left: -18px;
+    }
+}

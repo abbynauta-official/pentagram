@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Plantilla de Música y Tablatura Limpia</title>
+    <style>
+        /* Configuración de página tamaño Oficio */
+        @page {
+            size: 8.5in 13in;
+            margin: 0.8in 0.6in;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            color: #000;
+        }
+
+        /* Espacio para el título */
+        .header-titulo {
+            width: 100%;
+            height: 40px;
+            border-bottom: 2px solid #000;
+            margin-bottom: 45px;
+            position: relative;
+        }
+
+        /* Contenedor unificado del sistema */
+        .sistema {
+            margin-bottom: 55px;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Bloque que encierra ambas pautas para compartir los divisores */
+        .bloque-pautas {
+            position: relative;
+            border-left: 2px solid #000;
+            border-right: 2px solid #000;
+            box-sizing: border-box;
+        }
+
+        /* Configuración de pautas individuales */
+        .pentagrama,
+        .tablatura {
+            position: relative;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .pentagrama {
+            height: 40px;
+            border-top: 1px solid #000;
+        }
+
+        .tablatura {
+            height: 50px;
+            border-top: 1px solid #000;
+        }
+
+        /* Líneas horizontales */
+        .espacio-linea {
+            border-bottom: 1px solid #000;
+            height: 10px;
+            box-sizing: border-box;
+        }
+
+        /* Espacio de separación interno */
+        .espacio-separador {
+            height: 30px;
+        }
+
+        /* Divisores verticales continuos */
+        .divisor {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            border-left: 1px solid #000;
+            z-index: 10;
+        }
+
+        /* Posiciones exactas para 6 compases iguales */
+        .div-1 {
+            left: 16.666%;
+        }
+
+        .div-2 {
+            left: 33.333%;
+        }
+
+        .div-3 {
+            left: 50%;
+        }
+
+        .div-4 {
+            left: 66.666%;
+        }
+
+        .div-5 {
+            left: 83.333%;
+        }
+
+        /* Indicadores de texto */
+        .etiqueta {
+            position: absolute;
+            left: -35px;
+            font-family: 'Times New Roman', serif;
+            user-select: none;
+            text-align: center;
+            width: 25px;
+        }
+
+        .etiqueta-pentagrama {
+            top: -7px;
+            font-size: 32px;
+        }
+
+        .etiqueta-tab {
+            top: 2px;
+            font-size: 13px;
+            line-height: 1.1;
+            font-weight: bold;
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Encabezado para el Título -->
+    <div class="header-titulo"></div>
+
+    <!-- SISTEMA 1 -->
+    <div class="sistema">
+        <div class="bloque-pautas">
+            <div class="pentagrama">
+                <div class="etiqueta etiqueta-pentagrama">𝄞</div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+            </div>
+            <div class="espacio-separador"></div>
+            <div class="tablatura">
+                <div class="etiqueta etiqueta-tab">T<br>A<br>B</div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+            </div>
+            <div class="divisor div-1"></div>
+            <div class="divisor div-2"></div>
+            <div class="divisor div-3"></div>
+            <div class="divisor div-4"></div>
+            <div class="divisor div-5"></div>
+        </div>
+    </div>
+
+    <!-- SISTEMA 2 -->
+    <div class="sistema">
+        <div class="bloque-pautas">
+            <div class="pentagrama">
+                <div class="etiqueta etiqueta-pentagrama">𝄞</div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+            </div>
+            <div class="espacio-separador"></div>
+            <div class="tablatura">
+                <div class="etiqueta etiqueta-tab">T<br>A<br>B</div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+            </div>
+            <div class="divisor div-1"></div>
+            <div class="divisor div-2"></div>
+            <div class="divisor div-3"></div>
+            <div class="divisor div-4"></div>
+            <div class="divisor div-5"></div>
+        </div>
+    </div>
+
+    <!-- SISTEMA 3 -->
+    <div class="sistema">
+        <div class="bloque-pautas">
+            <div class="pentagrama">
+                <div class="etiqueta etiqueta-pentagrama">𝄞</div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+            </div>
+            <div class="espacio-separador"></div>
+            <div class="tablatura">
+                <div class="etiqueta etiqueta-tab">T<br>A<br>B</div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+            </div>
+            <div class="divisor div-1"></div>
+            <div class="divisor div-2"></div>
+            <div class="divisor div-3"></div>
+            <div class="divisor div-4"></div>
+            <div class="divisor div-5"></div>
+        </div>
+    </div>
+
+    <!-- SISTEMA 4 -->
+    <div class="sistema">
+        <div class="bloque-pautas">
+            <div class="pentagrama">
+                <div class="etiqueta etiqueta-pentagrama">𝄞</div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+            </div>
+            <div class="espacio-separador"></div>
+            <div class="tablatura">
+                <div class="etiqueta etiqueta-tab">T<br>A<br>B</div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+            </div>
+            <div class="divisor div-1"></div>
+            <div class="divisor div-2"></div>
+            <div class="divisor div-3"></div>
+            <div class="divisor div-4"></div>
+            <div class="divisor div-5"></div>
+        </div>
+    </div>
+
+    <!-- SISTEMA 5 -->
+    <div class="sistema">
+        <div class="bloque-pautas">
+            <div class="pentagrama">
+                <div class="etiqueta etiqueta-pentagrama">𝄞</div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+            </div>
+            <div class="espacio-separador"></div>
+            <div class="tablatura">
+                <div class="etiqueta etiqueta-tab">T<br>A<br>B</div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+                <div class="espacio-linea"></div>
+            </div>
+            <div class="divisor div-1"></div>
+            <div class="divisor div-2"></div>
+            <div class="divisor div-3"></div>
+            <div class="divisor div-4"></div>
+            <div class="divisor div-5"></div>
+        </div>
+    </div>
+
+</body>
+
+</html>

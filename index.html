@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Partituras y Tablaturas | Carta y Oficio</title>
+    <meta name="description" content="Generador interactivo y profesional de plantillas de partituras (pentagrama) y tablaturas de guitarra. Descarga en PDF, PNG, JPG en tamaño Carta y Oficio.">
+
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Iconos de Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Librerías de Exportación: html2canvas y html2pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Estilos CSS Modulares -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR DE HERRAMIENTAS -->
+    <header class="app-header">
+        <div class="header-inner">
+            <!-- Logotipo y Nombre -->
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="music"></i>
+                </div>
+                <div>
+                    <h1 class="logo-title">Pentagram & Tab Studio</h1>
+                    <p class="logo-subtitle">Plantilla de Partitura y Tablatura</p>
+                </div>
+            </div>
+
+            <!-- Controles Rápidos -->
+            <div class="controls-group">
+                <!-- Selector de Tamaño de Papel -->
+                <div class="control-item">
+                    <label for="paperSizeSelect">
+                        <i data-lucide="file-text" style="width:14px;height:14px;"></i>
+                        Papel:
+                    </label>
+                    <select id="paperSizeSelect" class="control-select">
+                        <option value="carta">Carta (Letter 8.5" × 11")</option>
+                        <option value="oficio">Oficio (Legal / Folio 8.5" × 13.4")</option>
+                    </select>
+                </div>
+
+                <!-- Selector de Compases por Sistema -->
+                <div class="control-item">
+                    <label for="measuresSelect">
+                        <i data-lucide="grid" style="width:14px;height:14px;"></i>
+                        Compases:
+                    </label>
+                    <select id="measuresSelect" class="control-select">
+                        <option value="4">4 por sistema</option>
+                        <option value="5">5 por sistema</option>
+                        <option value="6" selected>6 por sistema</option>
+                        <option value="8">8 por sistema</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grupo de Descargas -->
+            <div class="download-group">
+                <button id="btnExportPdf" class="btn-download btn-pdf" title="Descargar como PDF listo para imprimir">
+                    <i data-lucide="file-down" style="width:15px;height:15px;"></i>
+                    PDF
+                </button>
+                <button id="btnExportPng" class="btn-download btn-png" title="Descargar imagen PNG en alta resolución (300 DPI)">
+                    <i data-lucide="image" style="width:15px;height:15px;"></i>
+                    PNG
+                </button>
+                <button id="btnExportJpg" class="btn-download btn-jpg" title="Descargar imagen JPG optimizada">
+                    <i data-lucide="file-image" style="width:15px;height:15px;"></i>
+                    JPG
+                </button>
+                <button id="btnPrint" class="btn-download btn-print" title="Imprimir directamente desde el navegador">
+                    <i data-lucide="printer" style="width:15px;height:15px;"></i>
+                    Imprimir
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DE LA APLICACIÓN -->
+    <main class="app-container">
+        <!-- BARRA LATERAL DE CONFIGURACIÓN -->
+        <aside class="sidebar">
+            <h2 class="sidebar-title">
+                <i data-lucide="sliders" style="width:18px;height:18px;"></i>
+                Configuración
+            </h2>
+
+            <!-- Título de la Obra -->
+            <div class="form-group">
+                <label class="form-label" for="inputTitle">Título de la Obra</label>
+                <input type="text" id="inputTitle" class="form-input" placeholder="Ej. Estudio en Mi Menor, Vals No. 1...">
+            </div>
+
+            <!-- Subtítulo / Compositor -->
+            <div class="form-group">
+                <label class="form-label" for="inputSubtitle">Subtítulo / Compositor</label>
+                <input type="text" id="inputSubtitle" class="form-input" value="Título de la Pieza / Compositor" placeholder="Ej. Compositor: F. Sor">
+            </div>
+
+            <!-- Cantidad de Sistemas -->
+            <div class="form-group">
+                <label class="form-label">Cantidad de Sistemas</label>
+                <div class="counter-control">
+                    <button id="btnDecreaseSystems" class="counter-btn" title="Quitar sistema">-</button>
+                    <span id="systemsCountVal" class="counter-val">3</span>
+                    <button id="btnIncreaseSystems" class="counter-btn" title="Agregar sistema">+</button>
+                </div>
+            </div>
+
+            <!-- Opciones Visuales -->
+            <div class="form-group" style="gap: 12px; margin-top: 5px;">
+                <label class="checkbox-group">
+                    <input type="checkbox" id="chkTabLabel" checked>
+                    <span>Mostrar indicador <strong>TAB</strong></span>
+                </label>
+
+                <label class="checkbox-group">
+                    <input type="checkbox" id="chkMeasureNumbers" checked>
+                    <span>Mostrar números de compás</span>
+                </label>
+            </div>
+        </aside>
+
+        <!-- ÁREA DE PREVISUALIZACIÓN DE LA HOJA -->
+        <section class="preview-area">
+            <div class="preview-toolbar">
+                <span style="display:flex; align-items:center; gap:6px;">
+                    <i data-lucide="eye" style="width:14px;height:14px;"></i>
+                    Vista Previa de Impresión
+                </span>
+                <span id="dimensionTag" class="paper-dimensions-tag">215.9 × 279.4 mm (Carta)</span>
+            </div>
+
+            <div class="paper-wrapper">
+                <!-- HOJA DE MÚSICA (RENDERIZADA Y EXPORTABLE) -->
+                <div id="musicSheet" class="music-sheet" data-size="carta">
+                    <!-- Encabezado de la Hoja -->
+                    <div class="sheet-header">
+                        <div class="sheet-title-wrapper">
+                            <div id="sheetTitle" class="sheet-title" contenteditable="true" spellcheck="false"></div>
+                        </div>
+                        <div id="sheetSubtitle" class="sheet-subtitle" contenteditable="true" spellcheck="false">Título de la Pieza / Compositor</div>
+                    </div>
+
+                    <!-- Contenedor Dinámico de Sistemas -->
+                    <div id="systemsContainer" class="systems-container">
+                        <!-- Generado dinámicamente con JavaScript -->
+                    </div>
+
+                    <!-- Pie de Página -->
+                    <div class="sheet-footer">
+                        <span>Pentagram & Tab Studio</span>
+                        <span id="sheetPageSizeText">Formato Estándar</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toast" class="toast">
+        <div class="toast-spinner"></div>
+        <span id="toastMessage">Procesando...</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+    </script>
+</body>
+</html>
